@@ -2,13 +2,13 @@
 
 A hydraulic press for your files. Turn the dial, squeeze a batch into a real ZIP, then tear off the receipt. Everything runs in your browser.
 
-<p align="center">
-  <img src="public/zippress.jpg" width="700" alt="ZipPress loaded with five colorful files under a striped hydraulic press, with a compression dial and orange Compress button" />
-</p>
+[**Try ZipPress**](https://zippress.emmanueltaiwo.dev/) · [Download the offline app](https://zippress.emmanueltaiwo.dev/ZipPress.html) · [MIT license](LICENSE)
 
-## Try it
+[![ZipPress before and after turning five files into a ZIP parcel with a printed receipt](public/zippress-social.png)](https://zippress.emmanueltaiwo.dev/)
 
-Push **Compress** to try the five sample files. Drop your own files onto the page or use **Browse** to replace that kit. Subsequent additions join your current batch.
+## Using the press
+
+Open [ZipPress](https://zippress.emmanueltaiwo.dev/) or the downloaded HTML file and push **Compress** to try the five sample files. Drop your own files onto the page or use **Browse** to replace that kit. Subsequent additions join your current batch.
 
 - Drag the files around the chamber. Click a file, the LCD, or the tray below the press to review the batch, remove files and name your archive.
 - Turn the dial, click its scale, scroll over it, or focus it and use the arrow keys. Level 1 favors speed, level 9 favors smaller archives. Enter restores level 6.

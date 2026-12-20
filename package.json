@@ -3,6 +3,7 @@
   "private": true,
   "description": "A hydraulic file compressor that creates ZIP archives locally in your browser.",
   "license": "MIT",
+  "homepage": "https://zippress.emmanueltaiwo.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/emmanueltaiwo/zippress.git"
