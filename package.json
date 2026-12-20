@@ -1,0 +1,32 @@
+{
+  "name": "zippress",
+  "private": true,
+  "description": "A hydraulic file compressor that creates ZIP archives locally in your browser.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emmanueltaiwo/zippress.git"
+  },
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/standalone.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:ui": "node scripts/smoke.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource/space-mono": "5.3.1",
+    "fflate": "0.8.3",
+    "matter-js": "0.20.0"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.20.2",
+    "playwright-core": "1.65.2",
+    "rollup": "4.70.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.6"
+  }
+}

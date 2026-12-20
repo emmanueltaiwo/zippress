@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Emmanuel Taiwo" />
+    <meta name="theme-color" content="#e8e7e3" />
+    <meta
+      name="description"
+      content="Drop in files, turn the dial and press a real ZIP. A tiny hydraulic compressor that runs entirely on your device."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23ff5719'/%3E%3Cpath d='M6 7h28l-7 8H13zm5 11h18v4H11zm2 7h14l7 8H6z' fill='white'/%3E%3C/svg%3E"
+    />
+    <meta property="og:title" content="ZipPress — A hydraulic file compressor" />
+    <meta
+      property="og:description"
+      content="Turn the dial, crush your files into a ZIP, and tear off the receipt. Everything runs on your device."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@emmanueltaiwo" />
+    <title>ZipPress – File Compressor</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="sound-on" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+        <path d="M15.5 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" />
+      </symbol>
+      <symbol id="sound-off" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+        <path d="m16 10 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="files-icon" viewBox="0 0 24 24">
+        <rect x="8" y="7" width="12" height="15" rx="2.2" />
+        <path d="M15 4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2M11.5 12h5m-5 4h4" />
+      </symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 10A8.5 8.5 0 1 1 5 17" /></symbol>
+      <symbol id="lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2.5" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+      </symbol>
+      <symbol id="zip-icon" viewBox="0 0 32 32">
+        <path d="M16 2v10m-5-5 5 5 5-5M16 30V20m-5 5 5-5 5 5M4 16h24" />
+      </symbol>
+      <symbol id="save-icon" viewBox="0 0 32 32">
+        <path d="M16 3v17m-7-7 7 7 7-7M5 21v5a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-5" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6" /></symbol>
+    </svg>
+    <main>
+      <section id="app" aria-label="ZipPress file compressor" data-phase="idle">
+        <div id="housing" class="housing">
+          <div id="machine" class="machine">
+            <header>
+              <h1>
+                <svg viewBox="0 0 36 34" fill="currentColor" aria-hidden="true">
+                  <path d="M0 2h36l-9 10H9zM7 14h22v6H7zm2 8h18l9 10H0z" /></svg
+                >ZipPress
+              </h1>
+              <span class="serial">ZP–01</span>
+              <div class="status"><span id="lamp"></span><span id="statusLabel">Ready</span></div>
+              <button id="sound" title="Mute sound" aria-label="Sound" aria-pressed="true">
+                <svg class="icon"><use href="#sound-on" /></svg>
+              </button>
+            </header>
+
+            <div class="chamber" id="chamber">
+              <div class="wall"></div>
+              <div class="guides"></div>
+              <div id="shafts"><i></i><i></i></div>
+              <div class="frame"></div>
+              <div class="worklight"></div>
+              <canvas id="scene" width="1200" height="660" aria-hidden="true"></canvas>
+              <button id="pick" class="pick">
+                <span class="add-icon"
+                  ><svg class="icon"><use href="#plus" /></svg
+                ></span>
+                <span id="pickLabel">Drop files or <strong>browse</strong></span>
+              </button>
+              <button
+                id="parcel"
+                hidden
+                aria-label="Download ZIP. Drag or use arrow keys to turn the parcel."
+                title="Drag to rotate · Click to download"
+              >
+                <canvas width="408" height="352" aria-hidden="true"></canvas>
+              </button>
+              <div id="paperGuide" hidden>
+                <button
+                  id="receipt"
+                  title="Pull down or click to save receipt"
+                  aria-label="Save receipt as image"
+                >
+                  <canvas id="ticket" width="880" height="804"></canvas>
+                </button>
+              </div>
+              <div id="head"></div>
+              <div class="glass"></div>
+              <div class="drop-mask">
+                <svg class="icon"><use href="#plus" /></svg><b>Release to load</b>
+              </div>
+              <div id="fileHint" hidden></div>
+            </div>
+
+            <div class="panel">
+              <button id="display" aria-label="Review files">
+                <span class="indicator"
+                  ><span id="leftLabel">Files</span><span id="rightLabel">Input size</span></span
+                >
+                <canvas id="readout" width="630" height="117" aria-hidden="true"></canvas>
+                <span id="liveValue" class="sr-only"></span>
+              </button>
+              <div id="knob">
+                <svg id="ticks" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                <div
+                  class="dial"
+                  id="dial"
+                  tabindex="0"
+                  role="slider"
+                  aria-label="Compression level"
+                  aria-valuemin="1"
+                  aria-valuemax="9"
+                  aria-valuenow="6"
+                  aria-describedby="dialHelp"
+                >
+                  <span class="dial-face"><i></i></span>
+                </div>
+                <span id="dialHelp" class="sr-only"
+                  >1 is fastest, 9 favors smaller archives. Drag or use the arrow keys.</span
+                >
+                <b>Compression</b>
+              </div>
+              <button id="action">
+                <span
+                  ><svg class="icon"><use href="#zip-icon" /></svg><b>Compress</b></span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools">
+          <button id="manage" aria-haspopup="dialog">
+            <svg class="icon"><use href="#files-icon" /></svg><span id="trayLabel">Sample files</span
+            ><svg class="icon caret"><use href="#chevron" /></svg>
+          </button>
+          <span class="divider"></span>
+          <button id="reset">
+            <svg class="icon"><use href="#reset-icon" /></svg><span id="resetLabel">Clear</span>
+          </button>
+          <span class="privacy"
+            ><svg class="icon"><use href="#lock" /></svg>Files stay on<span>&nbsp;your&nbsp;</span>device
+            <a
+              class="source"
+              href="https://github.com/emmanueltaiwo/zippress"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M5 15 15 5M6 5h9v9" />
+              </svg>
+            </a>
+          </span>
+        </div>
+        <input hidden type="file" id="input" multiple />
+        <div id="announcement" class="sr-only" role="status"></div>
+        <div id="toast" role="status" hidden></div>
+      </section>
+    </main>
+    <dialog id="tray" aria-labelledby="trayTitle">
+      <div class="tray-head">
+        <h2 id="trayTitle">Files</h2>
+        <button id="closeTray" aria-label="Close file tray" autofocus>
+          <svg class="icon"><use href="#close" /></svg>
+        </button>
+      </div>
+      <p id="trayNote"></p>
+      <div id="fileList"></div>
+      <form id="nameForm">
+        <label for="archiveName">Archive name</label>
+        <div>
+          <input
+            id="archiveName"
+            required
+            type="text"
+            maxlength="100"
+            spellcheck="false"
+            autocomplete="off"
+          /><span>.zip</span>
+        </div>
+      </form>
+      <div class="tray-buttons">
+        <button id="clearBatch">Clear all</button>
+        <button id="addMore">
+          <svg class="icon"><use href="#plus" /></svg>Add files
+        </button>
+        <button id="done">Done</button>
+      </div>
+    </dialog>
+    <noscript>ZipPress needs JavaScript to create ZIPs locally.</noscript>
+  </body>
+</html>
